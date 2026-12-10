@@ -1,0 +1,20 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# generated data and local warehouse
+data/raw/*.csv
+*.duckdb
+*.duckdb.wal
+# dbt
+target/
+dbt_packages/
+logs/
+.DS_Store

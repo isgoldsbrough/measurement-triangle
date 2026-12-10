@@ -1,0 +1,14 @@
+utm_medium,campaign_prefix,channel,channel_group,is_paid
+cpc,brand,paid_search_brand,paid_search,true
+cpc,generic,paid_search_generic,paid_search,true
+paid_social,prospecting,paid_social,paid_social,true
+paid_social,retargeting,paid_social,paid_social,true
+display,prospecting,display,display,true
+display,retargeting,display,display,true
+app_install,app,app_install_ads,app,true
+affiliate,content,affiliates,affiliates,true
+affiliate,voucher,affiliates,affiliates,true
+email,newsletter,email,crm,false
+email,nurture,email,crm,false
+organic,,organic,organic,false
+(none),,organic,organic,false

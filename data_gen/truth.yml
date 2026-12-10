@@ -1,0 +1,84 @@
+# TRUE channel effects. Do not open until the plan says so (day 8).
+# incremental_trials: trials that would not have happened without the channel.
+# shared_credit_trials: where several causes were present, the trial is split equally.
+total_trials: 26202
+trials_from_users_without_tracking_consent: 7418
+value_per_trial_gbp: 99.54  # trial-to-paid rate x average first-year revenue
+channels:
+  baseline:
+    incremental_trials: 9437
+    shared_credit_trials: 9674
+    shared_credit_share: 0.3692
+  paid_search_generic:
+    incremental_trials: 4167
+    shared_credit_trials: 4322
+    shared_credit_share: 0.1650
+    spend_gbp: 520619
+    incremental_cost_per_trial_gbp: 124.94
+    incremental_roi: 0.80  # value per GBP spent
+  paid_social:
+    incremental_trials: 4073
+    shared_credit_trials: 4228
+    shared_credit_share: 0.1614
+    spend_gbp: 306949
+    incremental_cost_per_trial_gbp: 75.36
+    incremental_roi: 1.32  # value per GBP spent
+  display:
+    incremental_trials: 2614
+    shared_credit_trials: 2703
+    shared_credit_share: 0.1032
+    spend_gbp: 261726
+    incremental_cost_per_trial_gbp: 100.12
+    incremental_roi: 0.99  # value per GBP spent
+  app_install_ads:
+    incremental_trials: 3664
+    shared_credit_trials: 3794
+    shared_credit_share: 0.1448
+    spend_gbp: 211162
+    incremental_cost_per_trial_gbp: 57.63
+    incremental_roi: 1.73  # value per GBP spent
+  affiliates:
+    incremental_trials: 618
+    shared_credit_trials: 643
+    shared_credit_share: 0.0245
+    spend_gbp: 206610
+    incremental_cost_per_trial_gbp: 334.32
+    incremental_roi: 0.30  # value per GBP spent
+  email:
+    incremental_trials: 811
+    shared_credit_trials: 837
+    shared_credit_share: 0.0320
+    spend_gbp: 29120
+    incremental_cost_per_trial_gbp: 35.91
+    incremental_roi: 2.77  # value per GBP spent
+  paid_search_brand:
+    incremental_trials: 0
+    spend_gbp: 11245
+    note: brand clicks are made by people who had already decided; they cause nothing here.
+  organic:
+    incremental_trials: 0
+    note: organic and direct visits are a symptom of intent (see baseline), not a cause.
+geo_test:
+  channel: paid_social
+  test_regions: ['North West', 'South West', 'Yorkshire and the Humber', 'East Midlands', 'Wales']
+  window: 2026-02-16 to 2026-04-12
+  true_share_of_trials_incremental_to_paid_social: 0.1412
+  note: measured in control regions during the window. Switching paid social off should cut
+    trials by about this share, arriving gradually because of the lag between ad and trial.
+built_in_traps:
+  - Brand search and voucher affiliates are clicked just before conversion by people who were converting anyway.
+  - Voucher sites are paid commission on every sale they touch, so their spend follows sales.
+  - Display and paid social work mostly through impressions, which click-only models ignore.
+  - Paid social and display act slowly (5 to 7 day mean lag); generic search acts within a day.
+  - 28% of users decline tracking: their conversions exist but their paths do not.
+  - Only 38% of iOS installs allow tracking; the rest of the ad-driven ones show as unattributed.
+  - Spend rises with seasonal demand, so spend and conversions correlate even where ads do nothing.
+  - Touchpoints contain 0.5% duplicate rows and some touches after the conversion.
+response_curves:
+  note: touches = k * spend ** gamma per region per day; gamma below 1 means diminishing returns.
+  paid_search_generic: {gamma: 0.8, mean_lag_days: 1.0}
+  paid_social: {gamma: 0.7, mean_lag_days: 5.0}
+  display: {gamma: 0.65, mean_lag_days: 7.0}
+  app_install_ads: {gamma: 0.75, mean_lag_days: 3.0}
+  affiliates: {gamma: 1.0, mean_lag_days: 2.0}
+  email: {gamma: 1.0, mean_lag_days: 2.0}
